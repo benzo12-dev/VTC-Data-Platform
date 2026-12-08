@@ -1,0 +1,82 @@
+id: vtc_data_pipeline
+namespace: vtc.platform
+
+description: |
+  End-to-end VTC data pipeline.
+  PostgreSQL, Kafka, dlt, Spark, dbt and Bruin.
+
+concurrency:
+  limit: 1
+  behavior: CANCEL
+
+tasks:
+  - id: ingest_postgres
+    type: io.kestra.plugin.scripts.shell.Commands
+    taskRunner:
+      type: io.kestra.plugin.core.runner.Process
+    commands:
+      - >-
+        ssh -i /root/.ssh/kestra_vtc
+        -o BatchMode=yes
+        -o StrictHostKeyChecking=yes
+        -o ConnectTimeout=10
+        riadb@host.docker.internal
+        "cd /d C:\Users\riadb\VTC-Data-Platform && .venv\Scripts\python.exe ingestion\load_postgres.py"
+
+  - id: ingest_kafka
+    type: io.kestra.plugin.scripts.shell.Commands
+    taskRunner:
+      type: io.kestra.plugin.core.runner.Process
+    commands:
+      - >-
+        ssh -i /root/.ssh/kestra_vtc
+        -o BatchMode=yes
+        -o StrictHostKeyChecking=yes
+        -o ConnectTimeout=10
+        riadb@host.docker.internal
+        "cd /d C:\Users\riadb\VTC-Data-Platform && .venv\Scripts\python.exe ingestion\load_kafka.py"
+
+  - id: process_gps
+    type: io.kestra.plugin.scripts.shell.Commands
+    taskRunner:
+      type: io.kestra.plugin.core.runner.Process
+    commands:
+      - >-
+        ssh -i /root/.ssh/kestra_vtc
+        -o BatchMode=yes
+        -o StrictHostKeyChecking=yes
+        -o ConnectTimeout=10
+        riadb@host.docker.internal
+        "wsl -d Ubuntu -- bash /mnt/c/Users/riadb/VTC-Data-Platform/kestra/run_ubuntu.sh spark"
+
+  - id: build_warehouse
+    type: io.kestra.plugin.scripts.shell.Commands
+    taskRunner:
+      type: io.kestra.plugin.core.runner.Process
+    commands:
+      - >-
+        ssh -i /root/.ssh/kestra_vtc
+        -o BatchMode=yes
+        -o StrictHostKeyChecking=yes
+        -o ConnectTimeout=10
+        riadb@host.docker.internal
+        "cd /d C:\Users\riadb\VTC-Data-Platform\dbt && ..\.venv-dbt\Scripts\dbt.exe build"
+
+  - id: quality_checks
+    type: io.kestra.plugin.scripts.shell.Commands
+    taskRunner:
+      type: io.kestra.plugin.core.runner.Process
+    commands:
+      - >-
+        ssh -i /root/.ssh/kestra_vtc
+        -o BatchMode=yes
+        -o StrictHostKeyChecking=yes
+        -o ConnectTimeout=10
+        riadb@host.docker.internal
+        "wsl -d Ubuntu -- bash /mnt/c/Users/riadb/VTC-Data-Platform/kestra/run_ubuntu.sh bruin"
+
+triggers:
+  - id: every_five_minutes
+    type: io.kestra.plugin.core.trigger.Schedule
+    cron: "*/5 * * * *"
+    disabled: true

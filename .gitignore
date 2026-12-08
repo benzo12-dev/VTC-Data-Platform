@@ -1,0 +1,116 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Secrets
+.env
+credentials.json
+service-account*.json
+.dlt/secrets.toml
+
+# IDE
+.vscode/
+
+# Logs
+*.log
+
+# Generated data
+data/
+
+# dbt
+target/
+dbt_packages/
+.venv-spark/
+pyspark==3.5.7
+spark/jars/
+cat >> .gitignore <<'EOF'
+
+# Bruin
+.bruin.yml
+
+# Python environments
+.venv/
+.venv-dbt/
+.venv-spark/
+__pycache__/
+*.pyc
+
+# Historical data and backups
+data/
+backups/
+*.dump
+*.jsonl
+
+# Credentials
+.env
+credentials.json
+service-account*.json
+application_default_credentials.json
+.dlt/secrets.toml
+profiles.yml
+
+# dbt
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+
+# Spark
+spark/jars/
+EOF
+# Bruin
+.bruin.yml
+
+# Python environments
+.venv/
+.venv-dbt/
+.venv-spark/
+__pycache__/
+*.pyc
+
+# Historical data and backups
+data/
+backups/
+*.dump
+*.jsonl
+
+# Credentials
+.env
+credentials.json
+service-account*.json
+application_default_credentials.json
+.dlt/secrets.toml
+profiles.yml
+
+# dbt
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+
+# Spark
+spark/jars/
+logs/runs
+logs/*.log
+*.py[cod]
+
+.venv-dashboard/
+
+# Dashboard
+.venv-dashboard/
+.streamlit/secrets.toml
+
+# Credentials and SSH keys
+*.pem
+*.key
+kestra_vtc
+kestra_vtc.pub
+
+# Local configurations
+.bruin.yml
+.env
+.env.*
+!.env.example
+
+# Logs and temporary files
+*.log
+*.tmp

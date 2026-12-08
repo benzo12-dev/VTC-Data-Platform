@@ -1,0 +1,19 @@
+version: 2
+sources:
+- name: vtc_raw
+  database: vtc-projet-516813
+  schema: vtc_raw
+  tables:
+  - name: customers
+  - name: drivers
+  - name: vehicles
+  - name: zones
+  - name: rides
+  - name: payments
+- name: vtc_processed
+  database: vtc-projet-516813
+  schema: vtc_processed
+  tables:
+  - name: ride_trajectories
+  - name: gps_anomalies
+  - name: gps_cleaned

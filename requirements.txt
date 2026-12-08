@@ -1,0 +1,7 @@
+psycopg[binary]
+Faker
+confluent-kafka
+python-dotenv
+tzdata
+dlt[bigquery]
+pyspark==3.5.7

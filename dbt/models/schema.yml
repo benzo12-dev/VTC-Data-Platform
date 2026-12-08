@@ -1,0 +1,125 @@
+version: 2
+models:
+- name: dim_customers
+  columns:
+  - name: customer_id
+    data_tests:
+    - unique
+    - not_null
+- name: dim_drivers
+  columns:
+  - name: driver_id
+    data_tests:
+    - unique
+    - not_null
+- name: dim_vehicles
+  columns:
+  - name: vehicle_id
+    data_tests:
+    - unique
+    - not_null
+- name: dim_zones
+  columns:
+  - name: zone_id
+    data_tests:
+    - unique
+    - not_null
+- name: dim_date
+  columns:
+  - name: date_key
+    data_tests:
+    - unique
+    - not_null
+- name: dim_time
+  columns:
+  - name: hour_key
+    data_tests:
+    - unique
+    - not_null
+- name: fct_payments
+  columns:
+  - name: payment_id
+    data_tests:
+    - unique
+    - not_null
+  - name: ride_id
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: '{{ ref(''fct_rides'') }}'
+          field: ride_id
+- name: fct_rides
+  columns:
+  - name: ride_id
+    data_tests:
+    - unique
+    - not_null
+  - name: customer_id
+    data_tests:
+    - relationships:
+        arguments:
+          to: '{{ ref(''dim_customers'') }}'
+          field: customer_id
+    - not_null
+  - name: driver_id
+    data_tests:
+    - relationships:
+        arguments:
+          to: '{{ ref(''dim_drivers'') }}'
+          field: driver_id
+  - name: vehicle_id
+    data_tests:
+    - relationships:
+        arguments:
+          to: '{{ ref(''dim_vehicles'') }}'
+          field: vehicle_id
+  - name: pickup_zone_id
+    data_tests:
+    - relationships:
+        arguments:
+          to: '{{ ref(''dim_zones'') }}'
+          field: zone_id
+  - name: dropoff_zone_id
+    data_tests:
+    - relationships:
+        arguments:
+          to: '{{ ref(''dim_zones'') }}'
+          field: zone_id
+  - name: date_key
+    data_tests:
+    - relationships:
+        arguments:
+          to: '{{ ref(''dim_date'') }}'
+          field: date_key
+    - not_null
+  - name: hour_key
+    data_tests:
+    - relationships:
+        arguments:
+          to: '{{ ref(''dim_time'') }}'
+          field: hour_key
+    - not_null
+  - name: status
+    data_tests:
+    - accepted_values:
+        arguments:
+          values:
+          - REQUESTED
+          - ACCEPTED
+          - IN_PROGRESS
+          - COMPLETED
+          - CANCELLED
+    - not_null
+- name: kpi_daily
+  columns:
+  - name: date_key
+    data_tests:
+    - unique
+    - not_null
+- name: stg_ride_trajectories
+  columns:
+  - name: ride_id
+    data_tests:
+    - unique
+    - not_null

@@ -1,0 +1,3 @@
+name: vtc_data_quality
+default_connections:
+  google_cloud_platform: bigquery-default
